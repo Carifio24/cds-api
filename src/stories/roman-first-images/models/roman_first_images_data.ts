@@ -1,10 +1,82 @@
-import { Sequelize } from "sequelize";
+import { CreationOptional, DataTypes, Sequelize } from "sequelize";
 import { BaseTrackingData } from "../../../models/base_tracking_data";
 
-export class RomanFirstImagesData extends BaseTrackingData<RomanFirstImagesData> {}
+export class RomanFirstImagesData extends BaseTrackingData<RomanFirstImagesData> {
+  declare initial_image: CreationOptional<number>;
+
+  declare tour_a_steps: CreationOptional<number[]>;
+  declare tour_a_objects_of_interest: CreationOptional<number[]>;
+  declare tour_a_comparison_images: CreationOptional<number[]>;
+  declare image_a_time_ms: CreationOptional<number>;
+  declare image_a_selected_count: CreationOptional<number>;
+
+  declare tour_b_steps: CreationOptional<number[]>;
+  declare tour_b_objects_of_interest: CreationOptional<number[]>;
+  declare tour_b_comparison_images: CreationOptional<number[]>;
+  declare image_b_time_ms: CreationOptional<number>;
+  declare image_b_selected_count: CreationOptional<number>;
+}
 
 export function initializeRomanFirstImagesDataModel(sequelize: Sequelize) {
   RomanFirstImagesData.init({
+    initial_image: {
+      type: DataTypes.INTEGER.UNSIGNED,
+      allowNull: false,
+      defaultValue: 0,
+    },
+
+    tour_a_steps: {
+      type: DataTypes.JSON,
+      allowNull: false,
+      defaultValue: "[]",
+    },
+    tour_a_objects_of_interest: {
+      type: DataTypes.JSON,
+      allowNull: false,
+      defaultValue: "[]",
+    },
+    tour_a_comparison_images: {
+      type: DataTypes.JSON,
+      allowNull: false,
+      defaultValue: "[]",
+    },
+    image_a_time_ms: {
+      type: DataTypes.INTEGER.UNSIGNED,
+      allowNull: false,
+      defaultValue: 0,
+    },
+    image_a_selected_count: {
+      type: DataTypes.INTEGER.UNSIGNED,
+      allowNull: false,
+      defaultValue: 0,
+    },
+
+    tour_b_steps: {
+      type: DataTypes.JSON,
+      allowNull: false,
+      defaultValue: "[]",
+    },
+    tour_b_objects_of_interest: {
+      type: DataTypes.JSON,
+      allowNull: false,
+      defaultValue: "[]",
+    },
+    tour_b_comparison_images: {
+      type: DataTypes.JSON,
+      allowNull: false,
+      defaultValue: "[]",
+    },
+    image_b_time_ms: {
+      type: DataTypes.INTEGER.UNSIGNED,
+      allowNull: false,
+      defaultValue: 0,
+    },
+    image_b_selected_count: {
+      type: DataTypes.INTEGER.UNSIGNED,
+      allowNull: false,
+      defaultValue: 0,
+    },
+
     ...BaseTrackingData.ATTRIBUTES,
   }, {
     sequelize,

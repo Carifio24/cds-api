@@ -34,5 +34,35 @@ export async function updateRomanFirstImagesData(userUUID: string, update: Roman
     last_updated: new Date(),
   };
 
+  const countKeys = [
+    "image_a_time_ms",
+    "image_a_selected_count",
+    "image_b_time_ms",
+    "image_b_selected_count",
+  ] as const;
+
+  for (const key of countKeys) {
+    const delta = update[key];
+    if (delta) {
+      dbUpdate[key] = data[key] + delta;
+    }
+  }
+
+  const arraysKeysToConcat = [
+    "tour_a_steps",
+    "tour_a_comparison_images",
+    "tour_a_objects_of_interest",
+    "tour_b_steps",
+    "tour_a_comparison_images",
+    "tour_b_objects_of_interest",
+  ] as const;
+
+  for (const key of arraysKeysToConcat) {
+    const delta = update[key];
+    if (delta) {
+      dbUpdate[key] = data[key].concat(delta);
+    }
+  }
+
   return data.update(dbUpdate).catch(_err => null);
 }

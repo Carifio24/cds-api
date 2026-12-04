@@ -6,6 +6,20 @@ CREATE TABLE RomanFirstImagesData (
     created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     last_updated TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
+    initial_image INT UNSIGNED NOT NULL DEFAULT 0,
+
+    tour_a_steps JSON NOT NULL DEFAULT (JSON_ARRAY()),
+    tour_a_objects_of_interest JSON NOT NULL DEFAULT (JSON_ARRAY()),
+    tour_a_comparison_images JSON NOT NULL DEFAULT (JSON_ARRAY()),
+    image_a_time_ms INT UNSIGNED NOT NULL DEFAULT 0,
+    image_a_selected_count INT UNSIGNED NOT NULL DEFAULT 0,
+
+    tour_b_steps JSON NOT NULL DEFAULT (JSON_ARRAY()),
+    tour_b_objects_of_interest JSON NOT NULL DEFAULT (JSON_ARRAY()),
+    tour_b_comparison_images JSON NOT NULL DEFAULT (JSON_ARRAY()),
+    image_b_time_ms INT UNSIGNED NOT NULL DEFAULT 0,
+    image_b_selected_count INT UNSIGNED NOT NULL DEFAULT 0,
+
     PRIMARY KEY(id),
     INDEX(user_uuid)
 ) ENGINE=InnoDB AUTO_INCREMENT=0 DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci PACK_KEYS=0;
