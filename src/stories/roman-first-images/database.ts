@@ -35,6 +35,7 @@ export async function updateRomanFirstImagesData(userUUID: string, update: Roman
   };
 
   const countKeys = [
+    "app_time_ms",
     "image_a_time_ms",
     "image_a_selected_count",
     "tour_a_time_ms",
