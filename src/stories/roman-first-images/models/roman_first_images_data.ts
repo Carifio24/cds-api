@@ -7,36 +7,42 @@ export class RomanFirstImagesData extends BaseTrackingData<RomanFirstImagesData>
   declare tour_a_steps: CreationOptional<string[]>;
   declare tour_a_objects_of_interest: CreationOptional<string[]>;
   declare tour_a_comparison_images: CreationOptional<string[]>;
+  declare tour_a_time_ms: CreationOptional<number>;
   declare image_a_time_ms: CreationOptional<number>;
   declare image_a_selected_count: CreationOptional<number>;
 
   declare tour_b_steps: CreationOptional<string[]>;
   declare tour_b_objects_of_interest: CreationOptional<string[]>;
   declare tour_b_comparison_images: CreationOptional<string[]>;
+  declare tour_b_time_ms: CreationOptional<number>;
   declare image_b_time_ms: CreationOptional<number>;
   declare image_b_selected_count: CreationOptional<number>;
 
   declare tour_c_steps: CreationOptional<string[]>;
   declare tour_c_objects_of_interest: CreationOptional<string[]>;
   declare tour_c_comparison_images: CreationOptional<string[]>;
+  declare tour_c_time_ms: CreationOptional<number>;
   declare image_c_time_ms: CreationOptional<number>;
   declare image_c_selected_count: CreationOptional<number>;
 
   declare tour_d_steps: CreationOptional<string[]>;
   declare tour_d_objects_of_interest: CreationOptional<string[]>;
   declare tour_d_comparison_images: CreationOptional<string[]>;
+  declare tour_d_time_ms: CreationOptional<number>;
   declare image_d_time_ms: CreationOptional<number>;
   declare image_d_selected_count: CreationOptional<number>;
 
   declare tour_e_steps: CreationOptional<string[]>;
   declare tour_e_objects_of_interest: CreationOptional<string[]>;
   declare tour_e_comparison_images: CreationOptional<string[]>;
+  declare tour_e_time_ms: CreationOptional<number>;
   declare image_e_time_ms: CreationOptional<number>;
   declare image_e_selected_count: CreationOptional<number>;
 
   declare tour_f_steps: CreationOptional<string[]>;
   declare tour_f_objects_of_interest: CreationOptional<string[]>;
   declare tour_f_comparison_images: CreationOptional<string[]>;
+  declare tour_f_time_ms: CreationOptional<number>;
   declare image_f_time_ms: CreationOptional<number>;
   declare image_f_selected_count: CreationOptional<number>;
 }
@@ -52,17 +58,22 @@ export function initializeRomanFirstImagesDataModel(sequelize: Sequelize) {
     tour_a_steps: {
       type: DataTypes.JSON,
       allowNull: false,
-      defaultValue: "[]",
+      defaultValue: [],
     },
     tour_a_objects_of_interest: {
       type: DataTypes.JSON,
       allowNull: false,
-      defaultValue: "[]",
+      defaultValue: [],
     },
     tour_a_comparison_images: {
       type: DataTypes.JSON,
       allowNull: false,
-      defaultValue: "[]",
+      defaultValue: [],
+    },
+    tour_a_time_ms: {
+      type: DataTypes.INTEGER.UNSIGNED,
+      allowNull: false,
+      defaultValue: [],
     },
     image_a_time_ms: {
       type: DataTypes.INTEGER.UNSIGNED,
@@ -78,17 +89,22 @@ export function initializeRomanFirstImagesDataModel(sequelize: Sequelize) {
     tour_b_steps: {
       type: DataTypes.JSON,
       allowNull: false,
-      defaultValue: "[]",
+      defaultValue: [],
     },
     tour_b_objects_of_interest: {
       type: DataTypes.JSON,
       allowNull: false,
-      defaultValue: "[]",
+      defaultValue: [],
     },
     tour_b_comparison_images: {
       type: DataTypes.JSON,
       allowNull: false,
-      defaultValue: "[]",
+      defaultValue: [],
+    },
+    tour_b_time_ms: {
+      type: DataTypes.INTEGER.UNSIGNED,
+      allowNull: false,
+      defaultValue: [],
     },
     image_b_time_ms: {
       type: DataTypes.INTEGER.UNSIGNED,
@@ -105,17 +121,22 @@ export function initializeRomanFirstImagesDataModel(sequelize: Sequelize) {
     tour_c_steps: {
       type: DataTypes.JSON,
       allowNull: false,
-      defaultValue: "[]",
+      defaultValue: [],
     },
     tour_c_objects_of_interest: {
       type: DataTypes.JSON,
       allowNull: false,
-      defaultValue: "[]",
+      defaultValue: [],
     },
-    tour_c_comparison_images: {
+    tour_c_time_ms: {
       type: DataTypes.JSON,
       allowNull: false,
-      defaultValue: "[]",
+      defaultValue: [],
+    },
+    tour_c_comparison_images: {
+      type: DataTypes.INTEGER.UNSIGNED,
+      allowNull: false,
+      defaultValue: [],
     },
     image_c_time_ms: {
       type: DataTypes.INTEGER.UNSIGNED,
@@ -131,17 +152,22 @@ export function initializeRomanFirstImagesDataModel(sequelize: Sequelize) {
     tour_d_steps: {
       type: DataTypes.JSON,
       allowNull: false,
-      defaultValue: "[]",
+      defaultValue: [],
     },
     tour_d_objects_of_interest: {
       type: DataTypes.JSON,
       allowNull: false,
-      defaultValue: "[]",
+      defaultValue: [],
+    },
+    tour_d_time_ms: {
+      type: DataTypes.INTEGER.UNSIGNED,
+      allowNull: false,
+      defaultValue: [],
     },
     tour_d_comparison_images: {
       type: DataTypes.JSON,
       allowNull: false,
-      defaultValue: "[]",
+      defaultValue: [],
     },
     image_d_time_ms: {
       type: DataTypes.INTEGER.UNSIGNED,
@@ -157,17 +183,22 @@ export function initializeRomanFirstImagesDataModel(sequelize: Sequelize) {
     tour_e_steps: {
       type: DataTypes.JSON,
       allowNull: false,
-      defaultValue: "[]",
+      defaultValue: [],
     },
     tour_e_objects_of_interest: {
       type: DataTypes.JSON,
       allowNull: false,
-      defaultValue: "[]",
+      defaultValue: [],
+    },
+    tour_e_time_ms: {
+      type: DataTypes.INTEGER.UNSIGNED,
+      allowNull: false,
+      defaultValue: [],
     },
     tour_e_comparison_images: {
       type: DataTypes.JSON,
       allowNull: false,
-      defaultValue: "[]",
+      defaultValue: [],
     },
     image_e_time_ms: {
       type: DataTypes.INTEGER.UNSIGNED,
@@ -183,17 +214,22 @@ export function initializeRomanFirstImagesDataModel(sequelize: Sequelize) {
     tour_f_steps: {
       type: DataTypes.JSON,
       allowNull: false,
-      defaultValue: "[]",
+      defaultValue: [],
     },
     tour_f_objects_of_interest: {
       type: DataTypes.JSON,
       allowNull: false,
-      defaultValue: "[]",
+      defaultValue: [],
+    },
+    tour_f_time_ms: {
+      type: DataTypes.INTEGER.UNSIGNED,
+      allowNull: false,
+      defaultValue: [],
     },
     tour_f_comparison_images: {
       type: DataTypes.JSON,
       allowNull: false,
-      defaultValue: "[]",
+      defaultValue: [],
     },
     image_f_time_ms: {
       type: DataTypes.INTEGER.UNSIGNED,
