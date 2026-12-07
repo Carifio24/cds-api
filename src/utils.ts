@@ -47,6 +47,9 @@ export type RequiredFieldsOnly<T> = {
     [K in keyof T as T[K] extends Required<T>[K] ? K : never]: T[K]
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type Constructor<T> = new (...args: any[]) => T;
+
 export function pairType<T>(type: S.Schema<T,T,never>): S.Schema<[T, T], [T, T], never> {
   return S.mutable(S.tuple(type, type));
 }

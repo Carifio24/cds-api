@@ -3,14 +3,15 @@ import * as S from "@effect/schema/Schema";
 import type { Simplify } from "effect/Types";
 import { parseError } from "@effect/schema/ParseResult";
 import type { Request, Router } from "express";
-import type { InferCreationAttributes, ModelStatic } from "sequelize";
+import type { Attributes, CreationAttributes, InferCreationAttributes, ModelStatic, WhereOptions } from "sequelize";
 
 import { BaseTrackingData } from "../models/base_tracking_data";
 import { modelToEffectSchema, type ModelEffectSchema } from "../schema";
+import { UpdateAttributes } from "../utils";
 
 type AllGetter<Data> = () => Promise<Data[]>;
 type Getter<Data extends BaseTrackingData<Data>> = (id: string) => Promise<Data | null>;
-type UpdateType<Data extends BaseTrackingData<Data>> = Simplify<Omit<InferCreationAttributes<Data>, "user_uuid">>;
+export type UpdateType<Data extends BaseTrackingData<Data>> = Simplify<Omit<InferCreationAttributes<Data>, "user_uuid">>;
 
 export interface AddDataTrackingOptions<Data extends BaseTrackingData<Data>> {
   model: ModelStatic<Data>;
@@ -43,6 +44,29 @@ function isTestRequest(request: Request): boolean {
     domain.startsWith("localhost") ||
     domain.startsWith("192.168.") ||
     domain.startsWith("10.");
+}
+
+
+export async function defaultStoryDataUpdater<Data extends BaseTrackingData<Data>>(
+  userUUID: string,
+  update: UpdateType<Data>,
+  modelClass: ModelStatic<Data>
+) {
+
+  const userUUIDKey = "user_uuid" as const;
+  const whereOptions: WhereOptions<Attributes<BaseTrackingData<Data>>> = { [userUUIDKey]: userUUID };
+  const data = await modelClass.findOne({ where: whereOptions });
+  if (data === null) {
+    const creationData: CreationAttributes<BaseTrackingData<Data>> = {
+      user_uuid: userUUID,
+      app_time_ms: update.app_time_ms ?? 0,
+    };
+    return modelClass.create(creationData);
+  }
+
+  const dbUpdate: UpdateAttributes<Data> = {
+    last_updated: new Date();
+  };
 }
 
 
