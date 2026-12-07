@@ -73,7 +73,7 @@ export function initializeRomanFirstImagesDataModel(sequelize: Sequelize) {
     tour_a_time_ms: {
       type: DataTypes.INTEGER.UNSIGNED,
       allowNull: false,
-      defaultValue: [],
+      defaultValue: 0,
     },
     image_a_time_ms: {
       type: DataTypes.INTEGER.UNSIGNED,
@@ -104,7 +104,7 @@ export function initializeRomanFirstImagesDataModel(sequelize: Sequelize) {
     tour_b_time_ms: {
       type: DataTypes.INTEGER.UNSIGNED,
       allowNull: false,
-      defaultValue: [],
+      defaultValue: 0,
     },
     image_b_time_ms: {
       type: DataTypes.INTEGER.UNSIGNED,
@@ -129,12 +129,12 @@ export function initializeRomanFirstImagesDataModel(sequelize: Sequelize) {
       defaultValue: [],
     },
     tour_c_time_ms: {
-      type: DataTypes.JSON,
+      type: DataTypes.INTEGER.UNSIGNED,
       allowNull: false,
-      defaultValue: [],
+      defaultValue: 0,
     },
     tour_c_comparison_images: {
-      type: DataTypes.INTEGER.UNSIGNED,
+      type: DataTypes.JSON,
       allowNull: false,
       defaultValue: [],
     },
@@ -162,7 +162,7 @@ export function initializeRomanFirstImagesDataModel(sequelize: Sequelize) {
     tour_d_time_ms: {
       type: DataTypes.INTEGER.UNSIGNED,
       allowNull: false,
-      defaultValue: [],
+      defaultValue: 0,
     },
     tour_d_comparison_images: {
       type: DataTypes.JSON,
@@ -193,7 +193,7 @@ export function initializeRomanFirstImagesDataModel(sequelize: Sequelize) {
     tour_e_time_ms: {
       type: DataTypes.INTEGER.UNSIGNED,
       allowNull: false,
-      defaultValue: [],
+      defaultValue: 0,
     },
     tour_e_comparison_images: {
       type: DataTypes.JSON,
@@ -224,7 +224,7 @@ export function initializeRomanFirstImagesDataModel(sequelize: Sequelize) {
     tour_f_time_ms: {
       type: DataTypes.INTEGER.UNSIGNED,
       allowNull: false,
-      defaultValue: [],
+      defaultValue: 0,
     },
     tour_f_comparison_images: {
       type: DataTypes.JSON,
