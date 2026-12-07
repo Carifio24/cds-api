@@ -4,39 +4,39 @@ import { BaseTrackingData } from "../../../models/base_tracking_data";
 export class RomanFirstImagesData extends BaseTrackingData<RomanFirstImagesData> {
   declare initial_image: CreationOptional<number>;
 
-  declare tour_a_steps: CreationOptional<number[]>;
-  declare tour_a_objects_of_interest: CreationOptional<number[]>;
-  declare tour_a_comparison_images: CreationOptional<number[]>;
+  declare tour_a_steps: CreationOptional<string[]>;
+  declare tour_a_objects_of_interest: CreationOptional<string[]>;
+  declare tour_a_comparison_images: CreationOptional<string[]>;
   declare image_a_time_ms: CreationOptional<number>;
   declare image_a_selected_count: CreationOptional<number>;
 
-  declare tour_b_steps: CreationOptional<number[]>;
-  declare tour_b_objects_of_interest: CreationOptional<number[]>;
-  declare tour_b_comparison_images: CreationOptional<number[]>;
+  declare tour_b_steps: CreationOptional<string[]>;
+  declare tour_b_objects_of_interest: CreationOptional<string[]>;
+  declare tour_b_comparison_images: CreationOptional<string[]>;
   declare image_b_time_ms: CreationOptional<number>;
   declare image_b_selected_count: CreationOptional<number>;
 
-  declare tour_c_steps: CreationOptional<number[]>;
-  declare tour_c_objects_of_interest: CreationOptional<number[]>;
-  declare tour_c_comparison_images: CreationOptional<number[]>;
+  declare tour_c_steps: CreationOptional<string[]>;
+  declare tour_c_objects_of_interest: CreationOptional<string[]>;
+  declare tour_c_comparison_images: CreationOptional<string[]>;
   declare image_c_time_ms: CreationOptional<number>;
   declare image_c_selected_count: CreationOptional<number>;
 
-  declare tour_d_steps: CreationOptional<number[]>;
-  declare tour_d_objects_of_interest: CreationOptional<number[]>;
-  declare tour_d_comparison_images: CreationOptional<number[]>;
+  declare tour_d_steps: CreationOptional<string[]>;
+  declare tour_d_objects_of_interest: CreationOptional<string[]>;
+  declare tour_d_comparison_images: CreationOptional<string[]>;
   declare image_d_time_ms: CreationOptional<number>;
   declare image_d_selected_count: CreationOptional<number>;
 
-  declare tour_e_steps: CreationOptional<number[]>;
-  declare tour_e_objects_of_interest: CreationOptional<number[]>;
-  declare tour_e_comparison_images: CreationOptional<number[]>;
+  declare tour_e_steps: CreationOptional<string[]>;
+  declare tour_e_objects_of_interest: CreationOptional<string[]>;
+  declare tour_e_comparison_images: CreationOptional<string[]>;
   declare image_e_time_ms: CreationOptional<number>;
   declare image_e_selected_count: CreationOptional<number>;
 
-  declare tour_f_steps: CreationOptional<number[]>;
-  declare tour_f_objects_of_interest: CreationOptional<number[]>;
-  declare tour_f_comparison_images: CreationOptional<number[]>;
+  declare tour_f_steps: CreationOptional<string[]>;
+  declare tour_f_objects_of_interest: CreationOptional<string[]>;
+  declare tour_f_comparison_images: CreationOptional<string[]>;
   declare image_f_time_ms: CreationOptional<number>;
   declare image_f_selected_count: CreationOptional<number>;
 }
