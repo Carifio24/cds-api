@@ -110,7 +110,7 @@ export function setupApp(app: Express, db: Sequelize) {
     ],
     definition: {
       openapi: COSMICDS_OPENAPI_VERSION,
-      servers: [{ url: "http://localhost:8080" }],
+      servers: [{ url: "https://api.cosmicds.cfa.harvard.edu" }],
       info: {
         title: "CosmicDS API",
         version: "0.1.0",
