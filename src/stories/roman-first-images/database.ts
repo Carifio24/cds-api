@@ -37,8 +37,22 @@ export async function updateRomanFirstImagesData(userUUID: string, update: Roman
   const countKeys = [
     "image_a_time_ms",
     "image_a_selected_count",
+    "tour_a_time_ms",
     "image_b_time_ms",
     "image_b_selected_count",
+    "tour_b_time_ms",
+    "image_c_time_ms",
+    "image_c_selected_count",
+    "tour_c_time_ms",
+    "image_d_time_ms",
+    "image_d_selected_count",
+    "tour_d_time_ms",
+    "image_e_time_ms",
+    "image_e_selected_count",
+    "tour_e_time_ms",
+    "image_f_time_ms",
+    "image_f_selected_count",
+    "tour_f_time_ms",
   ] as const;
 
   for (const key of countKeys) {
@@ -53,8 +67,20 @@ export async function updateRomanFirstImagesData(userUUID: string, update: Roman
     "tour_a_comparison_images",
     "tour_a_objects_of_interest",
     "tour_b_steps",
-    "tour_a_comparison_images",
+    "tour_b_comparison_images",
     "tour_b_objects_of_interest",
+    "tour_c_steps",
+    "tour_c_comparison_images",
+    "tour_c_objects_of_interest",
+    "tour_d_steps",
+    "tour_d_comparison_images",
+    "tour_d_objects_of_interest",
+    "tour_e_steps",
+    "tour_e_comparison_images",
+    "tour_e_objects_of_interest",
+    "tour_f_steps",
+    "tour_f_comparison_images",
+    "tour_f_objects_of_interest",
   ] as const;
 
   for (const key of arraysKeysToConcat) {
@@ -64,5 +90,6 @@ export async function updateRomanFirstImagesData(userUUID: string, update: Roman
     }
   }
 
-  return data.update(dbUpdate).catch(_err => null);
+  await data.update(dbUpdate).catch(_err => null);
+  return data.save();
 }
