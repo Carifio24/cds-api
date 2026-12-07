@@ -20,6 +20,30 @@ CREATE TABLE RomanFirstImagesData (
     image_b_time_ms INT UNSIGNED NOT NULL DEFAULT 0,
     image_b_selected_count INT UNSIGNED NOT NULL DEFAULT 0,
 
+    tour_c_steps JSON NOT NULL DEFAULT (JSON_ARRAY()),
+    tour_c_objects_of_interest JSON NOT NULL DEFAULT (JSON_ARRAY()),
+    tour_c_comparison_images JSON NOT NULL DEFAULT (JSON_ARRAY()),
+    image_c_time_ms INT UNSIGNED NOT NULL DEFAULT 0,
+    image_c_selected_count INT UNSIGNED NOT NULL DEFAULT 0,
+
+    tour_d_steps JSON NOT NULL DEFAULT (JSON_ARRAY()),
+    tour_d_objects_of_interest JSON NOT NULL DEFAULT (JSON_ARRAY()),
+    tour_d_comparison_images JSON NOT NULL DEFAULT (JSON_ARRAY()),
+    image_d_time_ms INT UNSIGNED NOT NULL DEFAULT 0,
+    image_d_selected_count INT UNSIGNED NOT NULL DEFAULT 0,
+
+    tour_e_steps JSON NOT NULL DEFAULT (JSON_ARRAY()),
+    tour_e_objects_of_interest JSON NOT NULL DEFAULT (JSON_ARRAY()),
+    tour_e_comparison_images JSON NOT NULL DEFAULT (JSON_ARRAY()),
+    image_e_time_ms INT UNSIGNED NOT NULL DEFAULT 0,
+    image_e_selected_count INT UNSIGNED NOT NULL DEFAULT 0,
+
+    tour_f_steps JSON NOT NULL DEFAULT (JSON_ARRAY()),
+    tour_f_objects_of_interest JSON NOT NULL DEFAULT (JSON_ARRAY()),
+    tour_f_comparison_images JSON NOT NULL DEFAULT (JSON_ARRAY()),
+    image_f_time_ms INT UNSIGNED NOT NULL DEFAULT 0,
+    image_f_selected_count INT UNSIGNED NOT NULL DEFAULT 0,
+
     PRIMARY KEY(id),
     INDEX(user_uuid)
 ) ENGINE=InnoDB AUTO_INCREMENT=0 DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci PACK_KEYS=0;

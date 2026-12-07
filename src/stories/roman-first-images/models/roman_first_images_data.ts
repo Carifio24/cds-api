@@ -15,6 +15,30 @@ export class RomanFirstImagesData extends BaseTrackingData<RomanFirstImagesData>
   declare tour_b_comparison_images: CreationOptional<number[]>;
   declare image_b_time_ms: CreationOptional<number>;
   declare image_b_selected_count: CreationOptional<number>;
+
+  declare tour_c_steps: CreationOptional<number[]>;
+  declare tour_c_objects_of_interest: CreationOptional<number[]>;
+  declare tour_c_comparison_images: CreationOptional<number[]>;
+  declare image_c_time_ms: CreationOptional<number>;
+  declare image_c_selected_count: CreationOptional<number>;
+
+  declare tour_d_steps: CreationOptional<number[]>;
+  declare tour_d_objects_of_interest: CreationOptional<number[]>;
+  declare tour_d_comparison_images: CreationOptional<number[]>;
+  declare image_d_time_ms: CreationOptional<number>;
+  declare image_d_selected_count: CreationOptional<number>;
+
+  declare tour_e_steps: CreationOptional<number[]>;
+  declare tour_e_objects_of_interest: CreationOptional<number[]>;
+  declare tour_e_comparison_images: CreationOptional<number[]>;
+  declare image_e_time_ms: CreationOptional<number>;
+  declare image_e_selected_count: CreationOptional<number>;
+
+  declare tour_f_steps: CreationOptional<number[]>;
+  declare tour_f_objects_of_interest: CreationOptional<number[]>;
+  declare tour_f_comparison_images: CreationOptional<number[]>;
+  declare image_f_time_ms: CreationOptional<number>;
+  declare image_f_selected_count: CreationOptional<number>;
 }
 
 export function initializeRomanFirstImagesDataModel(sequelize: Sequelize) {
@@ -72,6 +96,111 @@ export function initializeRomanFirstImagesDataModel(sequelize: Sequelize) {
       defaultValue: 0,
     },
     image_b_selected_count: {
+      type: DataTypes.INTEGER.UNSIGNED,
+      allowNull: false,
+      defaultValue: 0,
+    },
+
+
+    tour_c_steps: {
+      type: DataTypes.JSON,
+      allowNull: false,
+      defaultValue: "[]",
+    },
+    tour_c_objects_of_interest: {
+      type: DataTypes.JSON,
+      allowNull: false,
+      defaultValue: "[]",
+    },
+    tour_c_comparison_images: {
+      type: DataTypes.JSON,
+      allowNull: false,
+      defaultValue: "[]",
+    },
+    image_c_time_ms: {
+      type: DataTypes.INTEGER.UNSIGNED,
+      allowNull: false,
+      defaultValue: 0,
+    },
+    image_c_selected_count: {
+      type: DataTypes.INTEGER.UNSIGNED,
+      allowNull: false,
+      defaultValue: 0,
+    },
+
+    tour_d_steps: {
+      type: DataTypes.JSON,
+      allowNull: false,
+      defaultValue: "[]",
+    },
+    tour_d_objects_of_interest: {
+      type: DataTypes.JSON,
+      allowNull: false,
+      defaultValue: "[]",
+    },
+    tour_d_comparison_images: {
+      type: DataTypes.JSON,
+      allowNull: false,
+      defaultValue: "[]",
+    },
+    image_d_time_ms: {
+      type: DataTypes.INTEGER.UNSIGNED,
+      allowNull: false,
+      defaultValue: 0,
+    },
+    image_d_selected_count: {
+      type: DataTypes.INTEGER.UNSIGNED,
+      allowNull: false,
+      defaultValue: 0,
+    },
+
+    tour_e_steps: {
+      type: DataTypes.JSON,
+      allowNull: false,
+      defaultValue: "[]",
+    },
+    tour_e_objects_of_interest: {
+      type: DataTypes.JSON,
+      allowNull: false,
+      defaultValue: "[]",
+    },
+    tour_e_comparison_images: {
+      type: DataTypes.JSON,
+      allowNull: false,
+      defaultValue: "[]",
+    },
+    image_e_time_ms: {
+      type: DataTypes.INTEGER.UNSIGNED,
+      allowNull: false,
+      defaultValue: 0,
+    },
+    image_e_selected_count: {
+      type: DataTypes.INTEGER.UNSIGNED,
+      allowNull: false,
+      defaultValue: 0,
+    },
+
+    tour_f_steps: {
+      type: DataTypes.JSON,
+      allowNull: false,
+      defaultValue: "[]",
+    },
+    tour_f_objects_of_interest: {
+      type: DataTypes.JSON,
+      allowNull: false,
+      defaultValue: "[]",
+    },
+    tour_f_comparison_images: {
+      type: DataTypes.JSON,
+      allowNull: false,
+      defaultValue: "[]",
+    },
+    image_f_time_ms: {
+      type: DataTypes.INTEGER.UNSIGNED,
+      allowNull: false,
+      defaultValue: 0,
+    },
+    image_f_selected_count: {
       type: DataTypes.INTEGER.UNSIGNED,
       allowNull: false,
       defaultValue: 0,
