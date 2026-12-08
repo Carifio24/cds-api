@@ -14,6 +14,8 @@ CREATE TABLE RomanFirstImagesData (
     tour_a_time_ms INT UNSIGNED NOT NULL DEFAULT 0,
     image_a_time_ms INT UNSIGNED NOT NULL DEFAULT 0,
     image_a_selected_count INT UNSIGNED NOT NULL DEFAULT 0,
+    image_a_selected_picker_count INT UNSIGNED NOT NULL DEFAULT 0,
+    image_a_selected_list_count INT UNSIGNED NOT NULL DEFAULT 0,
 
     tour_b_steps JSON NOT NULL DEFAULT (JSON_ARRAY()),
     tour_b_objects_of_interest JSON NOT NULL DEFAULT (JSON_ARRAY()),
@@ -21,6 +23,8 @@ CREATE TABLE RomanFirstImagesData (
     tour_b_time_ms INT UNSIGNED NOT NULL DEFAULT 0,
     image_b_time_ms INT UNSIGNED NOT NULL DEFAULT 0,
     image_b_selected_count INT UNSIGNED NOT NULL DEFAULT 0,
+    image_b_selected_picker_count INT UNSIGNED NOT NULL DEFAULT 0,
+    image_b_selected_list_count INT UNSIGNED NOT NULL DEFAULT 0,
 
     tour_c_steps JSON NOT NULL DEFAULT (JSON_ARRAY()),
     tour_c_objects_of_interest JSON NOT NULL DEFAULT (JSON_ARRAY()),
@@ -28,6 +32,8 @@ CREATE TABLE RomanFirstImagesData (
     tour_c_time_ms INT UNSIGNED NOT NULL DEFAULT 0,
     image_c_time_ms INT UNSIGNED NOT NULL DEFAULT 0,
     image_c_selected_count INT UNSIGNED NOT NULL DEFAULT 0,
+    image_c_selected_picker_count INT UNSIGNED NOT NULL DEFAULT 0,
+    image_c_selected_list_count INT UNSIGNED NOT NULL DEFAULT 0,
 
     tour_d_steps JSON NOT NULL DEFAULT (JSON_ARRAY()),
     tour_d_objects_of_interest JSON NOT NULL DEFAULT (JSON_ARRAY()),
@@ -35,6 +41,8 @@ CREATE TABLE RomanFirstImagesData (
     tour_d_time_ms INT UNSIGNED NOT NULL DEFAULT 0,
     image_d_time_ms INT UNSIGNED NOT NULL DEFAULT 0,
     image_d_selected_count INT UNSIGNED NOT NULL DEFAULT 0,
+    image_d_selected_picker_count INT UNSIGNED NOT NULL DEFAULT 0,
+    image_d_selected_list_count INT UNSIGNED NOT NULL DEFAULT 0,
 
     tour_e_steps JSON NOT NULL DEFAULT (JSON_ARRAY()),
     tour_e_objects_of_interest JSON NOT NULL DEFAULT (JSON_ARRAY()),
@@ -42,6 +50,8 @@ CREATE TABLE RomanFirstImagesData (
     tour_e_time_ms INT UNSIGNED NOT NULL DEFAULT 0,
     image_e_time_ms INT UNSIGNED NOT NULL DEFAULT 0,
     image_e_selected_count INT UNSIGNED NOT NULL DEFAULT 0,
+    image_e_selected_picker_count INT UNSIGNED NOT NULL DEFAULT 0,
+    image_e_selected_list_count INT UNSIGNED NOT NULL DEFAULT 0,
 
     tour_f_steps JSON NOT NULL DEFAULT (JSON_ARRAY()),
     tour_f_objects_of_interest JSON NOT NULL DEFAULT (JSON_ARRAY()),
@@ -49,6 +59,8 @@ CREATE TABLE RomanFirstImagesData (
     tour_f_time_ms INT UNSIGNED NOT NULL DEFAULT 0,
     image_f_time_ms INT UNSIGNED NOT NULL DEFAULT 0,
     image_f_selected_count INT UNSIGNED NOT NULL DEFAULT 0,
+    image_f_selected_picker_count INT UNSIGNED NOT NULL DEFAULT 0,
+    image_f_selected_list_count INT UNSIGNED NOT NULL DEFAULT 0,
 
     PRIMARY KEY(id),
     INDEX(user_uuid)
