@@ -9,6 +9,7 @@ import { logger } from "../logger";
 export interface AddUserExperienceOptions {
   path?: string;
   storyName: string;
+  dev?: string;
 }
 
 export function addUserExperience(router: Router, options: AddUserExperienceOptions) {
@@ -22,6 +23,7 @@ export function addUserExperience(router: Router, options: AddUserExperienceOpti
       uuid: S.string,
       question: S.string,
       rating: S.optional(S.enums(ExperienceRating)),
+      dev: S.optional(S.boolean),
     });
     const content = {
       ...req.body,
