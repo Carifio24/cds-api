@@ -6,6 +6,7 @@ CREATE TABLE UserExperienceRatings (
     uuid varchar(36) NOT NULL,
     comments TEXT DEFAULT NULL,
     question VARCHAR(300) NOT NULL,
+    dev TINYINT UNSIGNED NOT NULL DEFAULT 0,
     
     PRIMARY KEY(id),
     INDEX(story_name),

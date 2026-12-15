@@ -15,6 +15,7 @@ export class UserExperienceRating extends Model<InferAttributes<UserExperienceRa
   declare uuid: string;
   declare comments: CreationOptional<string>;
   declare question: string;
+  declare dev: CreationOptional<boolean>;
 }
 
 export function initializeUserExperienceRatingModel(sequelize: Sequelize) {
@@ -49,6 +50,11 @@ export function initializeUserExperienceRatingModel(sequelize: Sequelize) {
     question: {
       type: DataTypes.TEXT,
       allowNull: false,
+    },
+    dev: {
+      type: DataTypes.BOOLEAN,
+      allowNull: false,
+      defaultValue: false,
     },
   }, {
     sequelize,
