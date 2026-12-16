@@ -1063,12 +1063,12 @@ export async function addVisitForStory(storyName: string, info: object): Promise
 }
 
 export async function setExperienceInfoForStory(info: CreationAttributes<UserExperienceRating>): Promise<UserExperienceRating | null> {
+  const where = { ...info };
+  if (!("dev" in where)) {
+    where.dev = false;
+  }
   const rating = await UserExperienceRating.findOne({
-    where: {
-      uuid: info.uuid,
-      story_name: info.story_name,
-      question: info.question,
-    }
+    where: info,
   });
   if (rating === null) {
     return UserExperienceRating.create(info)
