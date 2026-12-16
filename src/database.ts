@@ -1087,13 +1087,21 @@ export async function setExperienceInfoForStory(info: CreationAttributes<UserExp
   }
 }
 
-export async function getUserExperienceForStory(uuid: string, storyName: string): Promise<UserExperienceRating[]> {
-  return UserExperienceRating.findAll({
-    where: {
-      uuid,
-      story_name: storyName,
-    }
-  });
+export interface GetUserExperienceOptions {
+  uuid: string;
+  storyName: string;
+  dev?: boolean;
+}
+
+export async function getUserExperienceForStory(options: GetUserExperienceOptions): Promise<UserExperienceRating[]> {
+  const where: WhereOptions<UserExperienceRating> = {
+    uuid: options.uuid,
+    story_name: options.storyName,
+  };
+  if (options.dev != null) {
+    where.dev = options.dev;
+  }
+  return UserExperienceRating.findAll({ where });
 }
 
 /** Temporary files */

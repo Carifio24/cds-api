@@ -3,7 +3,7 @@ import * as S from "@effect/schema/Schema";
 import * as Either from "effect/Either";
 
 import { ExperienceRating } from "../models/user_experience";
-import { getUserExperienceForStory, setExperienceInfoForStory } from "../database";
+import { getUserExperienceForStory, GetUserExperienceOptions, setExperienceInfoForStory } from "../database";
 import { logger } from "../logger";
 
 export interface AddUserExperienceOptions {
@@ -57,23 +57,35 @@ export function addUserExperience(router: Router, options: AddUserExperienceOpti
   
   router.get(`${path}/:uuid`, async (req, res) => {
     const uuid = req.params.uuid as string;
-    const ratings = await getUserExperienceForStory(uuid, storyName)
+    const devString = (req.query.dev as string)?.toLowerCase();
+    const options: GetUserExperienceOptions = { uuid, storyName };
+    const dev = devString === "true" ? true : (devString === "false" ? false : undefined);
+    if (dev != undefined) {
+      options.dev = dev;
+    }
+    const ratings = await getUserExperienceForStory(options)
       .catch(error => {
         logger.error(error);
         return null;
       });
   
     if (ratings === null) {
-      res.status(500).json({
-        error: `There was an error creating a user experience rating for used ${uuid}, story ${storyName}`,
-      });
+      let error = `There was an error finding a user experience rating for used ${uuid}, story ${storyName}`;
+      if (dev != null) {
+        const version = dev ? "dev" : "production";
+        error += ` from the ${version} version`;
+      }
+      res.status(500).json({ error });
       return;
     }
   
     if (ratings.length === 0) {
-      res.status(404).json({
-        error: `User ${uuid} does not have any user experience ratings for story ${storyName}`,
-      });
+      let error = `User ${uuid} does not have any user experience ratings for story ${storyName}`;
+      if (dev) {
+        const version = dev ? "dev" : "production";
+        error += ` from the ${version} version`;
+      }
+      res.status(404).json({ error });
       return;
     }
   
