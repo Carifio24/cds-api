@@ -304,3 +304,9 @@ export function setIntersection<T>(setA: Set<T>, setB: Set<T>): Set<T> {
   }
   return result;
 }
+
+export function randomEnum<T extends object>(enumType: T): T[keyof T] {
+  const keys = Object.keys(enumType).filter((key) => Number.isNaN(Number(key)));
+  const randomKey = keys[Math.floor(Math.random() * keys.length)] as keyof T;
+  return enumType[randomKey];
+}

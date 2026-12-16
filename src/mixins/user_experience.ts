@@ -9,7 +9,6 @@ import { logger } from "../logger";
 export interface AddUserExperienceOptions {
   path?: string;
   storyName: string;
-  dev?: string;
 }
 
 export function addUserExperience(router: Router, options: AddUserExperienceOptions) {
