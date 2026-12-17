@@ -57,6 +57,7 @@ import {
   getTemporaryFile,
   createTemporaryFile,
   updateTemporaryFile,
+  GetUserExperienceOptions,
 } from "./database";
 
 import {
@@ -2958,6 +2959,7 @@ export function setupRoutes(app: Express, options?: AppOptions) {
       uuid: S.string,
       question: S.string,
       rating: S.optional(S.enums(ExperienceRating)),
+      dev: S.optional(S.boolean),
     });
     const body = {
       ...req.body,
@@ -2992,7 +2994,13 @@ export function setupRoutes(app: Express, options?: AppOptions) {
   app.get("/stories/user-experience/:storyName/:uuid", async (req, res) => {
     const uuid = req.params.uuid as string;
     const storyName = req.params.storyName as string;
-    const ratings = await getUserExperienceForStory(uuid, storyName)
+    const devString = (req.query.dev as string)?.toLowerCase();
+    const dev = devString === "true" ? true : (devString === "false" ? false : undefined);
+    const options: GetUserExperienceOptions = { uuid, storyName };
+    if (dev != undefined) {
+      options.dev = dev;
+    }
+    const ratings = await getUserExperienceForStory(options)
       .catch(error => {
         logger.error(error);
         return null;

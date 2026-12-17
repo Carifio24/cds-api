@@ -1063,12 +1063,12 @@ export async function addVisitForStory(storyName: string, info: object): Promise
 }
 
 export async function setExperienceInfoForStory(info: CreationAttributes<UserExperienceRating>): Promise<UserExperienceRating | null> {
+  const where = { ...info };
+  if (!("dev" in where)) {
+    where.dev = false;
+  }
   const rating = await UserExperienceRating.findOne({
-    where: {
-      uuid: info.uuid,
-      story_name: info.story_name,
-      question: info.question,
-    }
+    where: info,
   });
   if (rating === null) {
     return UserExperienceRating.create(info)
@@ -1087,13 +1087,21 @@ export async function setExperienceInfoForStory(info: CreationAttributes<UserExp
   }
 }
 
-export async function getUserExperienceForStory(uuid: string, storyName: string): Promise<UserExperienceRating[]> {
-  return UserExperienceRating.findAll({
-    where: {
-      uuid,
-      story_name: storyName,
-    }
-  });
+export interface GetUserExperienceOptions {
+  uuid: string;
+  storyName: string;
+  dev?: boolean;
+}
+
+export async function getUserExperienceForStory(options: GetUserExperienceOptions): Promise<UserExperienceRating[]> {
+  const where: WhereOptions<UserExperienceRating> = {
+    uuid: options.uuid,
+    story_name: options.storyName,
+  };
+  if (options.dev != null) {
+    where.dev = options.dev;
+  }
+  return UserExperienceRating.findAll({ where });
 }
 
 /** Temporary files */
